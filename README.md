@@ -1,4 +1,4 @@
-AROC Humanoid Robot Localization
+Robot Localization
 
 ROS2-based localization system for humanoid soccer robots using IMU,
 computer vision, and sensor fusion for real-time robot pose estimation.
