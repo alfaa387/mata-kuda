@@ -1,0 +1,5 @@
+/ros2_topic_gui:
+  ros__parameters:
+    yaw_topic: /robotis/open_cr/yaw
+    imu_topic: /robotis/open_cr/imu
+    camera_topic: /usb_cam_node/image_raw
