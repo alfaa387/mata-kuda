@@ -102,4 +102,4 @@ ros2_topic_gui/
 
 ## License
 
-MIT
+MATA KUDA
