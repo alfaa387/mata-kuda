@@ -1,1 +1,1 @@
-cv_bridge:python3-collection-deque:python3-opencv:python3-pyqt5:python3-pyqtgraph:rclpy:sensor_msgs:std_msgs
+cv_bridge:python3-collection-deque:python3-opencv:python3-pyqt5:python3-pyqtgraph:rclpy:robotis_controller_msgs:sensor_msgs:std_msgs

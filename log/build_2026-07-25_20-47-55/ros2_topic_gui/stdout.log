@@ -1,0 +1,35 @@
+running egg_info
+writing ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/PKG-INFO
+writing dependency_links to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/dependency_links.txt
+writing entry points to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/entry_points.txt
+writing requirements to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/requires.txt
+writing top-level names to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/top_level.txt
+reading manifest file '../../build/ros2_topic_gui/ros2_topic_gui.egg-info/SOURCES.txt'
+writing manifest file '../../build/ros2_topic_gui/ros2_topic_gui.egg-info/SOURCES.txt'
+running build
+running build_py
+copying ros2_topic_gui/panels.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/field_view.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/main_window.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/go_state.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/ros_node.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/theme.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/widgets.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/main.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/buffers.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+copying ros2_topic_gui/__init__.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+running install
+running install_lib
+copying /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui/field_view.py -> /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui
+byte-compiling /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui/field_view.py to field_view.cpython-312.pyc
+running install_data
+copying resource/ros2_topic_gui -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ament_index/resource_index/packages
+copying package.xml -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui
+copying launch/topic_gui.launch.py -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/launch
+copying config/params.yaml -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/config
+running install_egg_info
+removing '/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui-0.1.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/ros2_topic_gui/ros2_topic_gui.egg-info to /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui-0.1.0-py3.12.egg-info
+running install_scripts
+Installing topic_gui script to /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/ros2_topic_gui
+writing list of installed files to '/home/aroc1/mata_kuda/build/ros2_topic_gui/install.log'

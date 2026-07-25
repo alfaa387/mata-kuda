@@ -1,5 +1,4 @@
 import sys
-import threading
 
 import rclpy
 from PyQt5.QtWidgets import QApplication
@@ -20,14 +19,10 @@ def main(args=None):
     app.setStyle('Fusion')
     setup_dark_palette(app)
 
-    t = threading.Thread(target=lambda: rclpy.spin(node), daemon=True)
-    t.start()
-
     w = MainWindow(node, buf, camera_buf)
     w.show()
 
-    try:
-        app.exec()
-    finally:
-        if rclpy.ok():
-            rclpy.shutdown()
+    exit_code = app.exec()
+    if rclpy.ok():
+        rclpy.shutdown()
+    sys.exit(exit_code)

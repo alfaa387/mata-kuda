@@ -4,6 +4,8 @@ from collections import deque
 
 from PyQt5.QtCore import QMutex, QMutexLocker
 
+BALL_TIMEOUT = 1.0
+
 
 class DataBuffer:
     def __init__(self, maxlen=1000):
@@ -29,6 +31,32 @@ class DataBuffer:
         self.acc_z = deque(maxlen=self.maxlen)
         self.msg_count = 0
         self.start_time = time.time()
+        self.voltage = None
+        self.robot_state = None
+        self.ball_raw = None
+        self.ball_filtered = None
+        self.ball_distance = None
+        self.head_pan = None
+        self.ball_detected = False
+        self._ball_last_time = 0.0
+
+    def clear_graphs(self):
+        self.yaw = None
+        self.yaw_t.clear()
+        self.yaw_v.clear()
+        self.t.clear()
+        self.roll_v.clear()
+        self.pitch_v.clear()
+        self.ang_x.clear()
+        self.ang_y.clear()
+        self.ang_z.clear()
+        self.acc_x.clear()
+        self.acc_y.clear()
+        self.acc_z.clear()
+
+    def update_voltage(self, volt):
+        with QMutexLocker(self.mutex):
+            self.voltage = volt
 
     def clear_yaw(self):
         self.yaw_t.clear()
@@ -66,8 +94,39 @@ class DataBuffer:
             self.acc_z.append(msg.linear_acceleration.z)
             self.msg_count += 1
 
+    def update_go_state(self, state):
+        with QMutexLocker(self.mutex):
+            self.robot_state = state
+
+    def update_ball_raw(self, cx, cy):
+        with QMutexLocker(self.mutex):
+            if cx is not None and cy is not None:
+                self.ball_raw = (cx, cy)
+                self.ball_detected = True
+                self._ball_last_time = time.time()
+            else:
+                self.ball_raw = None
+                self.ball_detected = False
+
+    def update_ball_filtered(self, x, y):
+        with QMutexLocker(self.mutex):
+            if x is not None and y is not None:
+                self.ball_filtered = (x, y)
+            else:
+                self.ball_filtered = None
+
+    def update_ball_distance(self, dist):
+        with QMutexLocker(self.mutex):
+            self.ball_distance = dist
+
+    def update_head_pan(self, rad):
+        with QMutexLocker(self.mutex):
+            self.head_pan = rad
+
     def snapshot(self):
         with QMutexLocker(self.mutex):
+            if self.ball_detected and time.time() - self._ball_last_time > BALL_TIMEOUT:
+                self.ball_detected = False
             return {
                 'yaw': self.yaw,
                 'yaw_type': self.yaw_type,
@@ -83,6 +142,13 @@ class DataBuffer:
                 'acc_y': list(self.acc_y),
                 'acc_z': list(self.acc_z),
                 'msg_count': self.msg_count,
+                'voltage': self.voltage,
+                'robot_state': self.robot_state,
+                'ball_raw': self.ball_raw,
+                'ball_filtered': self.ball_filtered,
+                'ball_distance': self.ball_distance,
+                'head_pan': self.head_pan,
+                'ball_detected': self.ball_detected,
             }
 
 

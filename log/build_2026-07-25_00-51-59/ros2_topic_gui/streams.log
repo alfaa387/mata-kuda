@@ -1,0 +1,53 @@
+[2.378s] Invoking command in '/home/aroc1/mata_kuda/src/ros2_topic_gui': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/aroc1/mata_kuda/build/ros2_topic_gui/prefix_override:/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/ros2_topic_gui build --build-base /home/aroc1/mata_kuda/build/ros2_topic_gui/build install --record /home/aroc1/mata_kuda/build/ros2_topic_gui/install.log --single-version-externally-managed
+[2.776s] /home/aroc1/.local/lib/python3.12/site-packages/setuptools/_distutils/dist.py:287: UserWarning: Unknown distribution option: 'tests_require'
+[2.776s]   warnings.warn(msg)
+[3.082s] running egg_info
+[3.142s] writing ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/PKG-INFO
+[3.142s] writing dependency_links to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/dependency_links.txt
+[3.143s] writing entry points to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/entry_points.txt
+[3.144s] writing requirements to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/requires.txt
+[3.144s] writing top-level names to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/top_level.txt
+[3.264s] reading manifest file '../../build/ros2_topic_gui/ros2_topic_gui.egg-info/SOURCES.txt'
+[3.268s] writing manifest file '../../build/ros2_topic_gui/ros2_topic_gui.egg-info/SOURCES.txt'
+[3.268s] running build
+[3.268s] running build_py
+[3.268s] copying ros2_topic_gui/panels.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.271s] copying ros2_topic_gui/main_window.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.271s] copying ros2_topic_gui/ros_node.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.272s] copying ros2_topic_gui/theme.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.273s] copying ros2_topic_gui/widgets.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.274s] copying ros2_topic_gui/main.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.276s] copying ros2_topic_gui/buffers.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.276s] copying ros2_topic_gui/__init__.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui
+[3.277s] running install
+[3.277s] /home/aroc1/.local/lib/python3.12/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+[3.277s] !!
+[3.278s] 
+[3.278s]         ********************************************************************************
+[3.278s]         Please avoid running ``setup.py`` directly.
+[3.278s]         Instead, use pypa/build, pypa/installer or other
+[3.278s]         standards-based tools.
+[3.279s] 
+[3.279s]         This deprecation is overdue, please update your project and remove deprecated
+[3.279s]         calls to avoid build errors in the future.
+[3.279s] 
+[3.282s]         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+[3.282s]         ********************************************************************************
+[3.282s] 
+[3.282s] !!
+[3.282s]   self.initialize_options()
+[3.294s] running install_lib
+[3.350s] copying /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui/widgets.py -> /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui
+[3.352s] byte-compiling /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui/widgets.py to widgets.cpython-312.pyc
+[3.357s] running install_data
+[3.420s] copying resource/ros2_topic_gui -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ament_index/resource_index/packages
+[3.420s] copying package.xml -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui
+[3.420s] copying launch/topic_gui.launch.py -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/launch
+[3.421s] copying config/params.yaml -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/config
+[3.421s] running install_egg_info
+[3.479s] removing '/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui-0.1.0-py3.12.egg-info' (and everything under it)
+[3.481s] Copying ../../build/ros2_topic_gui/ros2_topic_gui.egg-info to /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui-0.1.0-py3.12.egg-info
+[3.486s] running install_scripts
+[3.607s] Installing topic_gui script to /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/ros2_topic_gui
+[3.608s] writing list of installed files to '/home/aroc1/mata_kuda/build/ros2_topic_gui/install.log'
+[3.666s] Invoked command in '/home/aroc1/mata_kuda/src/ros2_topic_gui' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/aroc1/mata_kuda/build/ros2_topic_gui/prefix_override:/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/ros2_topic_gui build --build-base /home/aroc1/mata_kuda/build/ros2_topic_gui/build install --record /home/aroc1/mata_kuda/build/ros2_topic_gui/install.log --single-version-externally-managed

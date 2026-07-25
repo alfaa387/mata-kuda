@@ -1,7 +1,8 @@
 import time
 
 from PyQt5.QtWidgets import (
-    QFrame, QLabel, QVBoxLayout, QWidget, QGroupBox, QSizePolicy
+    QFrame, QLabel, QVBoxLayout, QHBoxLayout, QWidget, QGroupBox,
+    QSizePolicy, QProgressBar
 )
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QFont, QPixmap
@@ -120,3 +121,103 @@ class CameraDisplay(QWidget):
         h = pixmap.height()
         self.info_label.setText(
             f'{w}x{h}  |  FPS: {self._fps:.1f}')
+
+
+class BatteryWidget(QFrame):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFrameStyle(QFrame.StyledPanel | QFrame.Sunken)
+        self.setMinimumWidth(180)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setSpacing(4)
+
+        th = QHBoxLayout()
+        self.title_lbl = QLabel('Battery')
+        self.title_lbl.setStyleSheet('color: #8899aa; font-size: 11px; font-weight: bold;')
+        th.addWidget(self.title_lbl)
+        th.addStretch()
+        self.volt_lbl = QLabel('---')
+        self.volt_lbl.setFont(QFont('Monospace', 14, QFont.Bold))
+        self.volt_lbl.setStyleSheet('color: #ff4444;')
+        th.addWidget(self.volt_lbl)
+        layout.addLayout(th)
+
+        self.progress = QProgressBar()
+        self.progress.setRange(0, 100)
+        self.progress.setValue(0)
+        self.progress.setTextVisible(False)
+        self.progress.setFixedHeight(12)
+        self.progress.setStyleSheet('''
+            QProgressBar {
+                background-color: #1a1a2e;
+                border: 1px solid #334466;
+                border-radius: 4px;
+            }
+            QProgressBar::chunk {
+                border-radius: 3px;
+            }
+        ''')
+        layout.addWidget(self.progress)
+
+        bh = QHBoxLayout()
+        self.pct_lbl = QLabel('0%')
+        self.pct_lbl.setStyleSheet('color: #667788; font-size: 10px;')
+        bh.addWidget(self.pct_lbl)
+        bh.addStretch()
+        self.status_lbl = QLabel('')
+        self.status_lbl.setStyleSheet('font-size: 10px;')
+        bh.addWidget(self.status_lbl)
+        layout.addLayout(bh)
+
+    def set_voltage(self, volt):
+        if volt is None:
+            self.volt_lbl.setText('---')
+            self.volt_lbl.setStyleSheet('color: #ff4444;')
+            self.progress.setValue(0)
+            self.pct_lbl.setText('0%')
+            self.status_lbl.setText('')
+            return
+
+        self.volt_lbl.setText(f'{volt:.2f}V')
+
+        pct = max(0, min(100, int((volt - 11.1) / (16.8 - 11.1) * 100)))
+        self.progress.setValue(pct)
+        self.pct_lbl.setText(f'{pct}%')
+
+        if volt >= 16.8:
+            color = '#ff0000'
+            bar_color = '#ff0000'
+            status = 'CRTT'
+        elif volt >= 14.8:
+            color = '#00ff88'
+            bar_color = '#00cc66'
+            status = 'NGAENGGG'
+        elif volt >= 12.6:
+            color = '#ffcc00'
+            bar_color = '#ffaa00'
+            status = 'bare minimum'
+        elif volt >= 12.0:
+            color = '#ff8800'
+            bar_color = '#ff6600'
+            status = 'medium rare'
+        else:
+            color = '#ff4444'
+            bar_color = '#ff3333'
+            status = 'habis'
+
+        self.volt_lbl.setStyleSheet(f'color: {color};')
+        self.status_lbl.setText(status)
+        self.status_lbl.setStyleSheet(f'color: {color}; font-size: 10px;')
+        self.progress.setStyleSheet(f'''
+            QProgressBar {{
+                background-color: #1a1a2e;
+                border: 1px solid #334466;
+                border-radius: 4px;
+            }}
+            QProgressBar::chunk {{
+                background-color: {bar_color};
+                border-radius: 3px;
+            }}
+        ''')

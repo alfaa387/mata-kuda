@@ -13,6 +13,8 @@ launch/topic_gui.launch.py
 resource/ros2_topic_gui
 ros2_topic_gui/__init__.py
 ros2_topic_gui/buffers.py
+ros2_topic_gui/field_view.py
+ros2_topic_gui/go_state.py
 ros2_topic_gui/main.py
 ros2_topic_gui/main_window.py
 ros2_topic_gui/panels.py

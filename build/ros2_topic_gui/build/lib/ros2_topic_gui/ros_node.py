@@ -1,7 +1,8 @@
 from rclpy.node import Node
-from std_msgs.msg import Float32, Float64
-from sensor_msgs.msg import Imu, Image
+from std_msgs.msg import Float32, Float64, String
+from sensor_msgs.msg import Imu, Image, JointState
 from cv_bridge import CvBridge
+from robotis_controller_msgs.msg import StatusMsg
 import cv2
 
 
@@ -20,7 +21,11 @@ class TopicMonitorNode(Node):
 
         self.imu_sub = self.create_subscription(
             Imu, imu_topic, self._imu_cb, 10)
+        self._status_sub = self.create_subscription(
+            StatusMsg, '/robotis/status', self._status_cb, 10)
         self._start_yaw_detection()
+
+        self._setup_go_subscribers()
 
         if camera_buf is not None:
             self.camera_buf = camera_buf
@@ -29,6 +34,23 @@ class TopicMonitorNode(Node):
                 Image, camera_topic, self._cam_cb, 1)
         else:
             self.camera_buf = None
+
+    def _setup_go_subscribers(self):
+        self.create_subscription(
+            String, '/communication/robot_state',
+            self._go_state_cb, 10)
+        self.create_subscription(
+            String, '/obj_detect',
+            self._obj_detect_cb, 10)
+        self.create_subscription(
+            String, '/Hasil/Filter',
+            self._hasil_filter_cb, 10)
+        self.create_subscription(
+            Float32, '/vision/jarak_kamera',
+            self._jarak_cb, 10)
+        self.create_subscription(
+            JointState, '/robotis/goal_joint_states',
+            self._joint_cb, 10)
 
     def _start_yaw_detection(self):
         self.get_logger().info('Auto-detecting yaw type (Float32)...')
@@ -67,6 +89,14 @@ class TopicMonitorNode(Node):
             self.yaw_sub = self.create_subscription(
                 Float64, self._yaw_topic, self._yaw_cb_64, 10)
 
+    def _status_cb(self, msg):
+        if msg.module_name == 'SENSOR' and 'Present Volt' in msg.status_msg:
+            try:
+                volt_str = msg.status_msg.split(':')[-1].replace('V', '').strip()
+                self.buffer.update_voltage(float(volt_str))
+            except Exception as e:
+                self.get_logger().error(f'Voltage parse error: {e}')
+
     def _imu_cb(self, msg):
         self.buffer.update_imu(msg)
 
@@ -78,3 +108,35 @@ class TopicMonitorNode(Node):
                 self.camera_buf.update(jpeg_bytes.tobytes(), msg.header.stamp)
             except Exception as e:
                 self.get_logger().error(f'Camera convert error: {e}')
+
+    def _go_state_cb(self, msg):
+        self.buffer.update_go_state(msg.data)
+
+    def _obj_detect_cb(self, msg):
+        try:
+            parts = msg.data.strip().split(",")
+            if len(parts) == 2:
+                cx = int(parts[0])
+                cy = int(parts[1])
+                self.buffer.update_ball_raw(cx, cy)
+        except (ValueError, IndexError):
+            pass
+
+    def _hasil_filter_cb(self, msg):
+        try:
+            parts = msg.data.strip().split(",")
+            if len(parts) == 2:
+                x = float(parts[0])
+                y = float(parts[1])
+                self.buffer.update_ball_filtered(x, y)
+        except (ValueError, IndexError):
+            pass
+
+    def _jarak_cb(self, msg):
+        self.buffer.update_ball_distance(msg.data)
+
+    def _joint_cb(self, msg):
+        for i, name in enumerate(msg.name):
+            if name == "head_pan":
+                self.buffer.update_head_pan(msg.position[i])
+                break

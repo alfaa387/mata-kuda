@@ -1,3 +1,4 @@
+import rclpy
 from PyQt5.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QSplitter, QStatusBar, QSizePolicy
@@ -5,7 +6,8 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt, QTimer
 
 from .theme import DARK_STYLESHEET
-from .panels import YawPanel, ImuPanel, CameraPanel
+from .panels import YawPanel, ImuPanel, CameraPanel, BatteryPanel, RobotStatePanel, BallInfoPanel
+from .field_view import FieldView
 
 
 class MainWindow(QMainWindow):
@@ -16,8 +18,8 @@ class MainWindow(QMainWindow):
         self.camera_buf = camera_buf
         self.paused = False
 
-        self.setWindowTitle('ROS 2 Topic Monitor')
-        self.setMinimumSize(1100, 680)
+        self.setWindowTitle('mata_kuda — AROC Localization Dashboard')
+        self.setMinimumSize(1400, 800)
         self.setStyleSheet(DARK_STYLESHEET)
 
         central = QWidget()
@@ -26,7 +28,7 @@ class MainWindow(QMainWindow):
         ml.setContentsMargins(10, 10, 10, 10)
 
         tb = QHBoxLayout()
-        lbl = QLabel('ROS 2 Topic Monitor')
+        lbl = QLabel('mata_kuda — AROC Localization Dashboard')
         lbl.setStyleSheet('font-size: 15px; font-weight: bold; color: #00ccff;')
         tb.addWidget(lbl)
         tb.addStretch()
@@ -40,21 +42,39 @@ class MainWindow(QMainWindow):
         tb.addWidget(clr)
         ml.addLayout(tb)
 
-        sp = QSplitter(Qt.Horizontal)
+        top_splitter = QSplitter(Qt.Horizontal)
 
-        self.yaw_panel = YawPanel(self.on_type_changed)
-        sp.addWidget(self.yaw_panel)
-
-        self.imu_panel = ImuPanel()
-        sp.addWidget(self.imu_panel)
+        field_splitter = QSplitter(Qt.Vertical)
+        self.field_view = FieldView()
+        field_splitter.addWidget(self.field_view)
 
         if camera_buf is not None:
             self.cam_panel = CameraPanel(camera_buf)
-            sp.addWidget(self.cam_panel)
-            sp.setSizes([400, 400, 400])
-        else:
-            sp.setSizes([550, 550])
-        ml.addWidget(sp)
+            field_splitter.addWidget(self.cam_panel)
+
+        top_splitter.addWidget(field_splitter)
+
+        right_splitter = QSplitter(Qt.Vertical)
+
+        self.yaw_panel = YawPanel(self.on_type_changed)
+        right_splitter.addWidget(self.yaw_panel)
+
+        self.imu_panel = ImuPanel()
+        right_splitter.addWidget(self.imu_panel)
+
+        self.batt_panel = BatteryPanel()
+        right_splitter.addWidget(self.batt_panel)
+
+        self.state_panel = RobotStatePanel()
+        right_splitter.addWidget(self.state_panel)
+
+        self.ball_panel = BallInfoPanel()
+        right_splitter.addWidget(self.ball_panel)
+
+        top_splitter.addWidget(right_splitter)
+
+        top_splitter.setSizes([700, 400])
+        ml.addWidget(top_splitter)
 
         sb = QStatusBar()
         self.status_lbl = QLabel('Initializing...')
@@ -63,16 +83,34 @@ class MainWindow(QMainWindow):
         sb.addPermanentWidget(self.msg_lbl)
         self.setStatusBar(sb)
 
+        self.spin_timer = QTimer()
+        self.spin_timer.timeout.connect(self._spin_ros)
+        self.spin_timer.start(10)
+
         self.timer = QTimer()
         self.timer.timeout.connect(self.refresh)
         self.timer.start(50)
+
+    def _spin_ros(self):
+        if self.node and rclpy.ok():
+            rclpy.spin_once(self.node, timeout_sec=0.001)
+
+    def closeEvent(self, event):
+        self.spin_timer.stop()
+        self.timer.stop()
+        if self.node:
+            self.node.destroy_node()
+            self.node = None
+        if rclpy.ok():
+            rclpy.shutdown()
+        event.accept()
 
     def toggle_pause(self):
         self.paused = not self.paused
         self.pause_btn.setText('Resume' if self.paused else 'Pause')
 
     def clear_plots(self):
-        self.buffer.clear()
+        self.buffer.clear_graphs()
 
     def on_type_changed(self, text):
         if text == 'Auto':
@@ -95,3 +133,7 @@ class MainWindow(QMainWindow):
 
         self.yaw_panel.update(d)
         self.imu_panel.update(d)
+        self.batt_panel.update(d['voltage'])
+        self.state_panel.update(d)
+        self.ball_panel.update(d)
+        self.field_view.update_view(d)
