@@ -1,148 +1,105 @@
-AROC Humanoid Robot Localization
+# mata_kuda — AROC Localization Dashboard
 
-ROS2-based localization system for humanoid soccer robots using IMU,
-computer vision, and sensor fusion for real-time robot pose estimation.
+ROS 2 GUI dashboard for monitoring humanoid soccer robot localization. Integrates with [GoNasional](https://github.com/anomalyco/BismilahNasional) robot soccer system to display real-time field view, IMU, yaw, battery, robot state, and ball information.
 
-------------------------------------------------------------------------
+## Features
 
-Overview
+- **Field View** — RoboCup-style soccer field with:
+  - Green field, white border, center line, center circle
+  - 6×4 grid with 24 numbered zones (zigzag from bottom-left)
+  - Goal boxes (inside field), penalty areas, penalty marks
+  - Robot position marker (red triangle + heading dash line)
+  - Ball position (orange dot + dashed line from robot)
+  - Ball distance and zone overlay
+- **Yaw monitor** — real-time graph + digital display, auto-detect Float32/Float64
+- **IMU monitor** — Roll/Pitch digital display, 3-axis angular velocity + acceleration graphs
+- **Battery meter** — voltage, percentage bar, status labels (_NGAENGGG_, _bare minimum_, _medium rare_, _habis_)
+- **Robot State badge** — color-coded: NORMAL (green), WALK (blue), KICK (red), RECOVER (orange)
+- **Ball Info panel** — distance, raw pixel coords, Kalman-filtered coords, head pan angle, detection status
+- **Camera feed** — live USB camera with FPS counter
+- **Dark theme** — cyberpunk-style dark palette
 
-AROC Humanoid Robot Localization is a localization framework developed
-for the ROBOTIS OP3 humanoid soccer robot.
+## ROS 2 Topics
 
-The system combines data from multiple sensors to estimate: - Robot
-orientation - Robot heading (Yaw) - Object position - Object distance -
-Robot localization state
+| Topic | Type | Description |
+|-------|------|-------------|
+| `/robotis/open_cr/yaw` | `Float32` / `Float64` | Robot heading (auto-detected) |
+| `/robotis/open_cr/imu` | `Imu` | Orientation, angular velocity, linear acceleration |
+| `/robotis/status` | `StatusMsg` | Battery voltage parsing |
+| `/communication/robot_state` | `String` | GoNasional state (`NORMAL`, `WALK`, `KICK`, `RECOVER`, `Stop_Jalan`) |
+| `/obj_detect` | `String` | Ball raw pixel center (`cx,cy`) |
+| `/Hasil/Filter` | `String` | Kalman-filtered ball position (`x,y`) |
+| `/vision/jarak_kamera` | `Float32` | Ball distance in cm |
+| `/robotis/goal_joint_states` | `JointState` | Head pan joint angle |
+| `/usb_cam_node/image_raw` | `Image` | Camera feed |
 
-This package supports autonomous navigation, walking control, and
-decision-making systems for humanoid soccer robots.
+## Field Layout
 
-------------------------------------------------------------------------
+Field dimensions: 450 × 300 cm, grid cell size 75 × 75 cm.
 
-Features
+```
+     4    8   12   16   20   24
+     3    7   11   15   19   23
+     2    6   10   14   18   22
+     1    5    9   13   17   21
+```
 
-IMU Based Orientation
+- Goal: 60 × 15 cm at center of each end line (inside field)
+- Penalty area: 130 × 45 cm
+- Penalty marks: white dots at center of each penalty area (radius 4 cm)
 
--   Receive IMU data from OpenCR
--   Quaternion to Euler conversion
--   Real-time yaw estimation
--   Heading angle monitoring
+## Dependencies
 
-Vision Localization
+- Ubuntu 24.04 LTS
+- ROS 2 Jazzy
+- Python 3
+- `rclpy`, `sensor_msgs`, `std_msgs`, `cv_bridge`, `robotis_controller_msgs`
+- `python3-pyqt5`, `python3-pyqtgraph`
+- `python3-opencv`
 
--   Object detection
--   Ball tracking
--   Object coordinate estimation
--   Distance calculation using camera parameters
+## Build & Run
 
-ROS2 Integration
+```bash
+cd mata_kuda
+colcon build --packages-select ros2_topic_gui
+source install/setup.bash
+ros2 run ros2_topic_gui topic_gui
+```
 
--   Publisher and subscriber nodes
--   Standard ROS2 messages
--   Modular robot software integration
+Or with launch file:
 
-Localization GUI
+```bash
+ros2 launch ros2_topic_gui topic_gui.launch.py
+```
 
-Displays: - Robot position - Robot heading direction - Object location -
-Distance information - Localization status
+For live data, run alongside GoNasional:
 
-------------------------------------------------------------------------
+```bash
+# Terminal 1
+ros2 run GoNasional goNas
 
-Hardware
+# Terminal 2
+ros2 run GoNasional vision
 
--   ROBOTIS OP3 Humanoid Robot
--   ROBOTIS OpenCR Controller
--   USB Camera
--   IMU Sensor
+# Terminal 3
+ros2 run ros2_topic_gui topic_gui
+```
 
-------------------------------------------------------------------------
+## Architecture
 
-Software Requirements
+```
+ros2_topic_gui/
+├── main.py          — Entry point, initialises rclpy + PyQt5 app
+├── main_window.py   — Main window layout, timers, refresh loop
+├── field_view.py    — RoboCup field rendering, robot/ball drawing, zone calc
+├── panels.py        — YawPanel, ImuPanel, BatteryPanel, RobotStatePanel, BallInfoPanel
+├── widgets.py       — DigitalDisplay, CameraDisplay, BatteryWidget
+├── buffers.py       — DataBuffer (thread-safe, timeout logic), CameraBuffer
+├── ros_node.py      — ROS 2 subscribers + callbacks
+├── go_state.py      — GoNasional constants, GoStateBuffer, BallWorldCalculator
+└── theme.py         — Dark palette and stylesheet
+```
 
--   Ubuntu 24.04 LTS
--   ROS2 Jazzy
--   Python 3
--   OpenCV
--   NumPy
--   ROS2 Python packages
+## License
 
-------------------------------------------------------------------------
-
-ROS2 Topics
-
-IMU Input
-
-Topic: /robotis/open_cr/imu
-
-Message: sensor_msgs/msg/Imu
-
-Vision Detection
-
-Topic: /obj_detect
-
-Message: std_msgs/msg/String
-
-Camera Distance
-
-Topic: /vision/jarak_kamera
-
-Message: std_msgs/msg/Float32
-
-Localization Output
-
-Topic: /localization/pose
-
-Message: geometry_msgs/msg/Pose2D
-
-Yaw Output
-
-Topic: /robotis/open_cr/yaw
-
-Message: std_msgs/msg/Float32
-
-------------------------------------------------------------------------
-
-Localization Algorithm
-
-Yaw is calculated from quaternion orientation:
-
-yaw = atan2(2(wz + xy), 1 - 2(y² + z²))
-
-Distance estimation:
-
-Distance = (Focal Length × Object Real Size) / Pixel Size
-
-------------------------------------------------------------------------
-
-Applications
-
--   Humanoid soccer robots
--   Autonomous walking
--   Ball searching
--   Robot positioning
--   Field navigation
--   Game strategy system
-
-------------------------------------------------------------------------
-
-Future Development
-
--   Kalman Filter sensor fusion
--   Particle Filter localization
--   Field landmark recognition
--   Multi robot localization
--   RoboCup SPL localization support
-
-------------------------------------------------------------------------
-
-Developer
-
-AROC Robotics Team
-
-Humanoid Soccer Robot Development
-
-------------------------------------------------------------------------
-
-License
-
-MIT License
+MIT

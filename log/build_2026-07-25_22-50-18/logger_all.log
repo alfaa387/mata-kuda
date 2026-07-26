@@ -1,0 +1,114 @@
+[5.250s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'ros2_topic_gui']
+[5.250s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=4, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['ros2_topic_gui'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x763be9d88a70>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x763be9d88830>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x763be9d88830>>)
+[5.526s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[5.528s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[5.530s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[5.530s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[5.530s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[5.530s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[5.531s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/aroc1/mata_kuda'
+[5.531s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[5.531s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[5.531s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[5.531s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[5.532s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[5.532s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[5.532s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[5.532s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[5.532s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[5.653s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[5.654s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[5.654s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[5.654s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[5.654s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[5.655s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[5.656s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[5.656s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[5.658s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[5.659s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[5.659s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[5.660s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[5.661s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[5.661s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[5.661s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[5.661s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[5.662s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[5.662s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[5.662s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[5.663s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[5.663s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[5.663s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[5.664s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[5.665s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[5.666s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[5.668s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[5.670s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[5.670s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[5.671s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extensions ['ignore', 'ignore_ament_install']
+[5.672s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extension 'ignore'
+[5.672s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extension 'ignore_ament_install'
+[5.672s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extensions ['colcon_pkg']
+[5.672s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extension 'colcon_pkg'
+[5.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extensions ['colcon_meta']
+[5.674s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extension 'colcon_meta'
+[5.674s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extensions ['ros']
+[5.674s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_topic_gui) by extension 'ros'
+[5.691s] DEBUG:colcon.colcon_core.package_identification:Package 'src/ros2_topic_gui' with type 'ros.ament_python' and name 'ros2_topic_gui'
+[5.691s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[5.692s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[5.692s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[5.692s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[5.692s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[6.305s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'cmake_args' from command line to 'None'
+[6.305s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'cmake_target' from command line to 'None'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'cmake_clean_cache' from command line to 'False'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'cmake_clean_first' from command line to 'False'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'cmake_force_configure' from command line to 'False'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'ament_cmake_args' from command line to 'None'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'catkin_cmake_args' from command line to 'None'
+[6.306s] Level 5:colcon.colcon_core.verb:set package 'ros2_topic_gui' build argument 'catkin_skip_building_tests' from command line to 'False'
+[6.306s] DEBUG:colcon.colcon_core.verb:Building package 'ros2_topic_gui' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/aroc1/mata_kuda/build/ros2_topic_gui', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/aroc1/mata_kuda/install/ros2_topic_gui', 'merge_install': False, 'path': '/home/aroc1/mata_kuda/src/ros2_topic_gui', 'symlink_install': False, 'test_result_base': None}
+[6.393s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[6.463s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[6.463s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/aroc1/mata_kuda/src/ros2_topic_gui' with build type 'ament_python'
+[6.464s] Level 1:colcon.colcon_core.shell:create_environment_hook('ros2_topic_gui', 'ament_prefix_path')
+[6.557s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[6.557s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/hook/ament_prefix_path.dsv'
+[6.558s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/hook/ament_prefix_path.sh'
+[6.715s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[8.238s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/aroc1/mata_kuda/src/ros2_topic_gui'
+[8.324s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[11.028s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/aroc1/mata_kuda/src/ros2_topic_gui': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/aroc1/mata_kuda/build/ros2_topic_gui/prefix_override:/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/ros2_topic_gui build --build-base /home/aroc1/mata_kuda/build/ros2_topic_gui/build install --record /home/aroc1/mata_kuda/build/ros2_topic_gui/install.log --single-version-externally-managed
+[13.254s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/aroc1/mata_kuda/src/ros2_topic_gui' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/aroc1/mata_kuda/build/ros2_topic_gui/prefix_override:/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/ros2_topic_gui build --build-base /home/aroc1/mata_kuda/build/ros2_topic_gui/build install --record /home/aroc1/mata_kuda/build/ros2_topic_gui/install.log --single-version-externally-managed
+[13.340s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui' for CMake module files
+[13.342s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui' for CMake config files
+[13.343s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui/lib'
+[13.343s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui/bin'
+[13.344s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/pkgconfig/ros2_topic_gui.pc'
+[13.344s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages'
+[13.344s] Level 1:colcon.colcon_core.shell:create_environment_hook('ros2_topic_gui', 'pythonpath')
+[13.412s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/hook/pythonpath.dsv'
+[13.413s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/hook/pythonpath.sh'
+[13.417s] Level 1:colcon.colcon_core.environment:checking '/home/aroc1/mata_kuda/install/ros2_topic_gui/bin'
+[13.417s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ros2_topic_gui)
+[13.498s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/package.dsv'
+[13.499s] INFO:colcon.colcon_core.shell:Creating package script '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/package.sh'
+[13.501s] INFO:colcon.colcon_core.shell:Creating package script '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/package.bash'
+[13.502s] INFO:colcon.colcon_core.shell:Creating package script '/home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/package.zsh'
+[13.504s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/aroc1/mata_kuda/install/ros2_topic_gui/share/colcon-core/packages/ros2_topic_gui)
+[13.506s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[13.507s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[13.507s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[13.508s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[13.595s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[13.595s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[13.596s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[13.623s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[13.731s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aroc1/mata_kuda/install/local_setup.sh'
+[13.733s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/aroc1/mata_kuda/install/_local_setup_util_sh.py'
+[13.736s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aroc1/mata_kuda/install/setup.sh'
+[13.826s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aroc1/mata_kuda/install/local_setup.bash'
+[13.827s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aroc1/mata_kuda/install/setup.bash'
+[13.908s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/aroc1/mata_kuda/install/local_setup.zsh'
+[13.909s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/aroc1/mata_kuda/install/setup.zsh'

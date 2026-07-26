@@ -1,7 +1,8 @@
 import rclpy
 from PyQt5.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-    QLabel, QPushButton, QSplitter, QStatusBar, QSizePolicy
+    QLabel, QPushButton, QSplitter, QStatusBar, QSizePolicy,
+    QDoubleSpinBox,
 )
 from PyQt5.QtCore import Qt, QTimer
 
@@ -40,6 +41,19 @@ class MainWindow(QMainWindow):
         clr = QPushButton('Clear')
         clr.clicked.connect(self.clear_plots)
         tb.addWidget(clr)
+
+        self.reset_heading_btn = QPushButton('Reset Heading')
+        self.reset_heading_btn.clicked.connect(self.reset_heading)
+        tb.addWidget(self.reset_heading_btn)
+
+        tb.addWidget(QLabel('Offset°:'))
+        self.offset_spin = QDoubleSpinBox()
+        self.offset_spin.setRange(-180, 180)
+        self.offset_spin.setSingleStep(1)
+        self.offset_spin.setDecimals(1)
+        self.offset_spin.valueChanged.connect(self.on_heading_offset)
+        tb.addWidget(self.offset_spin)
+
         ml.addLayout(tb)
 
         top_splitter = QSplitter(Qt.Horizontal)
@@ -112,6 +126,17 @@ class MainWindow(QMainWindow):
     def clear_plots(self):
         self.buffer.clear_graphs()
 
+    def reset_heading(self):
+        d = self.buffer.snapshot()
+        yaw = d.get('yaw', 0) or 0
+        self.field_view.yaw_filter.reset(yaw)
+        self.offset_spin.blockSignals(True)
+        self.offset_spin.setValue(-yaw)
+        self.offset_spin.blockSignals(False)
+
+    def on_heading_offset(self, value):
+        self.field_view.yaw_filter.set_offset(value)
+
     def on_type_changed(self, text):
         if text == 'Auto':
             return
@@ -122,7 +147,9 @@ class MainWindow(QMainWindow):
 
         self.msg_lbl.setText(f'Messages: {d["msg_count"]}')
         if d['yaw_type']:
-            self.status_lbl.setText(f'Yaw: {d["yaw_type"]} | IMU: active')
+            yaw_status = d.get('yaw_corrected', d.get('yaw'))
+            yaw_str = f'{yaw_status:.1f}°' if yaw_status is not None else '?'
+            self.status_lbl.setText(f'Yaw: {d["yaw_type"]} | Heading: {yaw_str} | IMU: active')
         else:
             self.status_lbl.setText('Yaw: detecting... | IMU: active')
 
@@ -131,6 +158,7 @@ class MainWindow(QMainWindow):
         if self.paused:
             return
 
+        d['yaw_corrected'] = self.field_view.yaw_filter.heading
         self.yaw_panel.update(d)
         self.imu_panel.update(d)
         self.batt_panel.update(d['voltage'])

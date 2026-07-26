@@ -1,0 +1,117 @@
+[0.000000] (-) TimerEvent: {}
+[0.008647] (ros2_topic_gui) JobQueued: {'identifier': 'ros2_topic_gui', 'dependencies': OrderedDict()}
+[0.008768] (ros2_topic_gui) JobStarted: {'identifier': 'ros2_topic_gui'}
+[0.101196] (-) TimerEvent: {}
+[0.203345] (-) TimerEvent: {}
+[0.305219] (-) TimerEvent: {}
+[0.406046] (-) TimerEvent: {}
+[0.506229] (-) TimerEvent: {}
+[0.606431] (-) TimerEvent: {}
+[0.706646] (-) TimerEvent: {}
+[0.806854] (-) TimerEvent: {}
+[0.907041] (-) TimerEvent: {}
+[1.007267] (-) TimerEvent: {}
+[1.107952] (-) TimerEvent: {}
+[1.208131] (-) TimerEvent: {}
+[1.308399] (-) TimerEvent: {}
+[1.408657] (-) TimerEvent: {}
+[1.509128] (-) TimerEvent: {}
+[1.613674] (-) TimerEvent: {}
+[1.714588] (-) TimerEvent: {}
+[1.815998] (-) TimerEvent: {}
+[1.918607] (-) TimerEvent: {}
+[2.018879] (-) TimerEvent: {}
+[2.119176] (-) TimerEvent: {}
+[2.220257] (-) TimerEvent: {}
+[2.321357] (-) TimerEvent: {}
+[2.421561] (-) TimerEvent: {}
+[2.522219] (-) TimerEvent: {}
+[2.623700] (-) TimerEvent: {}
+[2.723890] (-) TimerEvent: {}
+[2.824097] (-) TimerEvent: {}
+[2.924290] (-) TimerEvent: {}
+[3.024494] (-) TimerEvent: {}
+[3.124823] (-) TimerEvent: {}
+[3.225082] (-) TimerEvent: {}
+[3.325299] (-) TimerEvent: {}
+[3.425508] (-) TimerEvent: {}
+[3.527485] (-) TimerEvent: {}
+[3.557097] (ros2_topic_gui) Command: {'cmd': ['/usr/bin/python3', 'setup.py', 'egg_info', '--egg-base', '../../build/ros2_topic_gui', 'build', '--build-base', '/home/aroc1/mata_kuda/build/ros2_topic_gui/build', 'install', '--record', '/home/aroc1/mata_kuda/build/ros2_topic_gui/install.log', '--single-version-externally-managed'], 'cwd': '/home/aroc1/mata_kuda/src/ros2_topic_gui', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'aroc1', 'AGENT': '1', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '2', 'LD_LIBRARY_PATH': '/home/aroc1/RobotisSoccerYawNew/install/usb_cam/lib:/home/aroc1/RobotisSoccerYawNew/install/open_cr_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_direct_control_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_base_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_kinematics_dynamics/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_head_control_module/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_balance_control/lib:/home/aroc1/RobotisSoccerYawNew/install/robotis_math/lib:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module/lib:/home/aroc1/RobotisSoccerYawNew/install/robotis_device/lib:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_camera_setting_tool_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_ball_detector_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module_msgs/lib:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk_custom_interfaces/lib:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/aroc1', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'MANAGERPID': '2003', 'SYSTEMD_EXEC_PID': '2395', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'TERMINATOR_DBUS_NAME': 'net.tenshu.Terminator25ef4b219e3b005583550f2b0f9f990c3', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '3099', 'GNOME_KEYRING_CONTROL': '/run/user/1000/keyring', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'COLCON_PREFIX_PATH': '/home/aroc1/RobotisSoccerYawNew/install', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'aroc1', 'JOURNAL_STREAM': '10:23793', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.SettingsDaemon.MediaKeys.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'aroc1', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'OPENCODE': '1', 'PATH': '/opt/ros/jazzy/bin:/home/aroc1/.opencode/bin:/home/aroc1/.local/bin:/home/aroc1/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/aroc1-NUC7i3BNK:@/tmp/.ICE-unix/2198,unix/aroc1-NUC7i3BNK:/tmp/.ICE-unix/2198', 'INVOCATION_ID': '89fb934aad774b41aa5e90d290e5a12b', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'TERMINATOR_DBUS_PATH': '/net/tenshu/Terminator2', 'OPENCODE_PID': '61956', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.FR4ZS3', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'ROS_DOMAIN_ID': '1', 'AMENT_PREFIX_PATH': '/home/aroc1/RobotisSoccerYawNew/install/op3_demo:/home/aroc1/RobotisSoccerYawNew/install/op3_camera_setting_tool:/home/aroc1/RobotisSoccerYawNew/install/op3_bringup:/home/aroc1/RobotisSoccerYawNew/install/op3_ball_detector:/home/aroc1/RobotisSoccerYawNew/install/usb_cam:/home/aroc1/RobotisSoccerYawNew/install/op3_action_editor:/home/aroc1/RobotisSoccerYawNew/install/ros_mpg321_player:/home/aroc1/RobotisSoccerYawNew/install/ros_madplay_player:/home/aroc1/RobotisSoccerYawNew/install/op3_read_write_demo:/home/aroc1/RobotisSoccerYawNew/install/op3_manager:/home/aroc1/RobotisSoccerYawNew/install/open_cr_module:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_server:/home/aroc1/RobotisSoccerYawNew/install/op3_localization:/home/aroc1/RobotisSoccerYawNew/install/op3_direct_control_module:/home/aroc1/RobotisSoccerYawNew/install/op3_base_module:/home/aroc1/RobotisSoccerYawNew/install/op3_kinematics_dynamics:/home/aroc1/RobotisSoccerYawNew/install/op3_head_control_module:/home/aroc1/RobotisSoccerYawNew/install/op3_balance_control:/home/aroc1/RobotisSoccerYawNew/install/robotis_math:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module:/home/aroc1/RobotisSoccerYawNew/install/robotis_framework_common:/home/aroc1/RobotisSoccerYawNew/install/robotis_device:/home/aroc1/RobotisSoccerYawNew/install/op3_gui_demo:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_web_setting_tool:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_tuner_client:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_client:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_navigation:/home/aroc1/RobotisSoccerYawNew/install/op3_description:/home/aroc1/RobotisSoccerYawNew/install/op3_camera_setting_tool_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_ball_detector_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/face_detection:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk_examples:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk_custom_interfaces:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'TERMINATOR_UUID': 'urn:uuid:1084562b-0461-42a6-a229-fc1a95332813', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/aroc1/mata_kuda/build/ros2_topic_gui', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/aroc1/mata_kuda/build/ros2_topic_gui/prefix_override:/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_action_editor/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_camera_setting_tool_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_ball_detector_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module_msgs/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk_custom_interfaces/lib/python3.12/site-packages:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/home/aroc1/RobotisSoccerYawNew/install/op3_demo:/home/aroc1/RobotisSoccerYawNew/install/op3_camera_setting_tool:/home/aroc1/RobotisSoccerYawNew/install/op3_bringup:/home/aroc1/RobotisSoccerYawNew/install/op3_ball_detector:/home/aroc1/RobotisSoccerYawNew/install/usb_cam:/home/aroc1/RobotisSoccerYawNew/install/op3_action_editor:/home/aroc1/RobotisSoccerYawNew/install/ros_mpg321_player:/home/aroc1/RobotisSoccerYawNew/install/ros_madplay_player:/home/aroc1/RobotisSoccerYawNew/install/op3_read_write_demo:/home/aroc1/RobotisSoccerYawNew/install/op3_manager:/home/aroc1/RobotisSoccerYawNew/install/open_cr_module:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_server:/home/aroc1/RobotisSoccerYawNew/install/op3_localization:/home/aroc1/RobotisSoccerYawNew/install/op3_direct_control_module:/home/aroc1/RobotisSoccerYawNew/install/op3_base_module:/home/aroc1/RobotisSoccerYawNew/install/op3_kinematics_dynamics:/home/aroc1/RobotisSoccerYawNew/install/op3_head_control_module:/home/aroc1/RobotisSoccerYawNew/install/op3_balance_control:/home/aroc1/RobotisSoccerYawNew/install/robotis_math:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module:/home/aroc1/RobotisSoccerYawNew/install/robotis_framework_common:/home/aroc1/RobotisSoccerYawNew/install/robotis_device:/home/aroc1/RobotisSoccerYawNew/install/op3_gui_demo:/home/aroc1/RobotisSoccerYawNew/install/robotis_controller_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_web_setting_tool:/home/aroc1/RobotisSoccerYawNew/install/op3_walking_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_tuner_client:/home/aroc1/RobotisSoccerYawNew/install/op3_tuning_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_online_walking_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_client:/home/aroc1/RobotisSoccerYawNew/install/op3_offset_tuner_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_navigation:/home/aroc1/RobotisSoccerYawNew/install/op3_description:/home/aroc1/RobotisSoccerYawNew/install/op3_camera_setting_tool_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_ball_detector_msgs:/home/aroc1/RobotisSoccerYawNew/install/op3_action_module_msgs:/home/aroc1/RobotisSoccerYawNew/install/face_detection:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk_examples:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk_custom_interfaces:/home/aroc1/RobotisSoccerYawNew/install/dynamixel_sdk:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[3.628857] (-) TimerEvent: {}
+[3.729078] (-) TimerEvent: {}
+[3.829633] (-) TimerEvent: {}
+[3.929861] (-) TimerEvent: {}
+[4.030054] (-) TimerEvent: {}
+[4.130238] (-) TimerEvent: {}
+[4.190632] (ros2_topic_gui) StderrLine: {'line': b"/home/aroc1/.local/lib/python3.12/site-packages/setuptools/_distutils/dist.py:287: UserWarning: Unknown distribution option: 'tests_require'\n"}
+[4.191067] (ros2_topic_gui) StderrLine: {'line': b'  warnings.warn(msg)\n'}
+[4.230373] (-) TimerEvent: {}
+[4.330606] (-) TimerEvent: {}
+[4.430788] (-) TimerEvent: {}
+[4.530982] (-) TimerEvent: {}
+[4.594133] (ros2_topic_gui) StdoutLine: {'line': b'running egg_info\n'}
+[4.632252] (-) TimerEvent: {}
+[4.693631] (ros2_topic_gui) StdoutLine: {'line': b'writing ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/PKG-INFO\n'}
+[4.693994] (ros2_topic_gui) StdoutLine: {'line': b'writing dependency_links to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/dependency_links.txt\n'}
+[4.694232] (ros2_topic_gui) StdoutLine: {'line': b'writing entry points to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/entry_points.txt\n'}
+[4.694419] (ros2_topic_gui) StdoutLine: {'line': b'writing requirements to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/requires.txt\n'}
+[4.694906] (ros2_topic_gui) StdoutLine: {'line': b'writing top-level names to ../../build/ros2_topic_gui/ros2_topic_gui.egg-info/top_level.txt\n'}
+[4.732415] (-) TimerEvent: {}
+[4.832610] (-) TimerEvent: {}
+[4.864844] (ros2_topic_gui) StdoutLine: {'line': b"reading manifest file '../../build/ros2_topic_gui/ros2_topic_gui.egg-info/SOURCES.txt'\n"}
+[4.867626] (ros2_topic_gui) StdoutLine: {'line': b"writing manifest file '../../build/ros2_topic_gui/ros2_topic_gui.egg-info/SOURCES.txt'\n"}
+[4.868431] (ros2_topic_gui) StdoutLine: {'line': b'running build\n'}
+[4.868998] (ros2_topic_gui) StdoutLine: {'line': b'running build_py\n'}
+[4.870486] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/panels.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.870828] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/field_view.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.871322] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/main_window.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.871810] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/go_state.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.872050] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/ros_node.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.872251] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/theme.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.872694] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/widgets.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.872871] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/main.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.872991] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/buffers.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.873334] (ros2_topic_gui) StdoutLine: {'line': b'copying ros2_topic_gui/__init__.py -> /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui\n'}
+[4.874457] (ros2_topic_gui) StdoutLine: {'line': b'running install\n'}
+[4.876867] (ros2_topic_gui) StderrLine: {'line': b'/home/aroc1/.local/lib/python3.12/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.\n'}
+[4.877146] (ros2_topic_gui) StderrLine: {'line': b'!!\n'}
+[4.877349] (ros2_topic_gui) StderrLine: {'line': b'\n'}
+[4.877523] (ros2_topic_gui) StderrLine: {'line': b'        ********************************************************************************\n'}
+[4.877776] (ros2_topic_gui) StderrLine: {'line': b'        Please avoid running ``setup.py`` directly.\n'}
+[4.877981] (ros2_topic_gui) StderrLine: {'line': b'        Instead, use pypa/build, pypa/installer or other\n'}
+[4.878175] (ros2_topic_gui) StderrLine: {'line': b'        standards-based tools.\n'}
+[4.878351] (ros2_topic_gui) StderrLine: {'line': b'\n'}
+[4.878519] (ros2_topic_gui) StderrLine: {'line': b'        This deprecation is overdue, please update your project and remove deprecated\n'}
+[4.878778] (ros2_topic_gui) StderrLine: {'line': b'        calls to avoid build errors in the future.\n'}
+[4.878982] (ros2_topic_gui) StderrLine: {'line': b'\n'}
+[4.879173] (ros2_topic_gui) StderrLine: {'line': b'        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.\n'}
+[4.879383] (ros2_topic_gui) StderrLine: {'line': b'        ********************************************************************************\n'}
+[4.879585] (ros2_topic_gui) StderrLine: {'line': b'\n'}
+[4.879783] (ros2_topic_gui) StderrLine: {'line': b'!!\n'}
+[4.879948] (ros2_topic_gui) StderrLine: {'line': b'  self.initialize_options()\n'}
+[4.897116] (ros2_topic_gui) StdoutLine: {'line': b'running install_lib\n'}
+[4.932712] (-) TimerEvent: {}
+[4.979826] (ros2_topic_gui) StdoutLine: {'line': b'copying /home/aroc1/mata_kuda/build/ros2_topic_gui/build/lib/ros2_topic_gui/field_view.py -> /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui\n'}
+[4.981814] (ros2_topic_gui) StdoutLine: {'line': b'byte-compiling /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui/field_view.py to field_view.cpython-312.pyc\n'}
+[4.993723] (ros2_topic_gui) StdoutLine: {'line': b'running install_data\n'}
+[5.033459] (-) TimerEvent: {}
+[5.090594] (ros2_topic_gui) StdoutLine: {'line': b'copying resource/ros2_topic_gui -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ament_index/resource_index/packages\n'}
+[5.092657] (ros2_topic_gui) StdoutLine: {'line': b'copying package.xml -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui\n'}
+[5.093988] (ros2_topic_gui) StdoutLine: {'line': b'copying launch/topic_gui.launch.py -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/launch\n'}
+[5.094679] (ros2_topic_gui) StdoutLine: {'line': b'copying config/params.yaml -> /home/aroc1/mata_kuda/install/ros2_topic_gui/share/ros2_topic_gui/config\n'}
+[5.094970] (ros2_topic_gui) StdoutLine: {'line': b'running install_egg_info\n'}
+[5.134181] (-) TimerEvent: {}
+[5.199297] (ros2_topic_gui) StdoutLine: {'line': b"removing '/home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui-0.1.0-py3.12.egg-info' (and everything under it)\n"}
+[5.199663] (ros2_topic_gui) StdoutLine: {'line': b'Copying ../../build/ros2_topic_gui/ros2_topic_gui.egg-info to /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/python3.12/site-packages/ros2_topic_gui-0.1.0-py3.12.egg-info\n'}
+[5.199911] (ros2_topic_gui) StdoutLine: {'line': b'running install_scripts\n'}
+[5.236065] (-) TimerEvent: {}
+[5.337760] (-) TimerEvent: {}
+[5.372107] (ros2_topic_gui) StdoutLine: {'line': b'Installing topic_gui script to /home/aroc1/mata_kuda/install/ros2_topic_gui/lib/ros2_topic_gui\n'}
+[5.375563] (ros2_topic_gui) StdoutLine: {'line': b"writing list of installed files to '/home/aroc1/mata_kuda/build/ros2_topic_gui/install.log'\n"}
+[5.438805] (-) TimerEvent: {}
+[5.455817] (ros2_topic_gui) CommandEnded: {'returncode': 0}
+[5.539540] (-) TimerEvent: {}
+[5.642706] (-) TimerEvent: {}
+[5.749155] (-) TimerEvent: {}
+[5.768939] (ros2_topic_gui) JobEnded: {'identifier': 'ros2_topic_gui', 'rc': 0}
+[5.773927] (-) EventReactorShutdown: {}

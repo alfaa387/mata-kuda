@@ -21,3 +21,4 @@ ros2_topic_gui/panels.py
 ros2_topic_gui/ros_node.py
 ros2_topic_gui/theme.py
 ros2_topic_gui/widgets.py
+ros2_topic_gui/yaw_filter.py

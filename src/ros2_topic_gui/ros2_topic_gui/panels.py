@@ -41,7 +41,8 @@ class YawPanel(QWidget):
         layout.addWidget(gb)
 
     def update(self, data):
-        self.yaw_disp.set_value(data['yaw'])
+        yaw_val = data.get('yaw_corrected', data.get('yaw'))
+        self.yaw_disp.set_value(yaw_val)
         if data['yaw_t']:
             self.yaw_curve.setData(data['yaw_t'], data['yaw_v'])
 

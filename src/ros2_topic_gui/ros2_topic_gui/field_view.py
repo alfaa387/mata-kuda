@@ -1,8 +1,10 @@
 import math
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QGroupBox, QGraphicsEllipseItem, QGraphicsRectItem
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QFont
+from PyQt5.QtGui import QFont, QColor
 import pyqtgraph as pg
+
+from .yaw_filter import YawFilter
 
 FIELD_W = 450
 FIELD_H = 300
@@ -89,6 +91,15 @@ class FieldView(QWidget):
         self.state_text.setZValue(Z_TEXT)
         self.plot.addItem(self.state_text)
 
+        self.heading_text = pg.TextItem(
+            text="Heading: ---", color=QColor(255, 200, 100), anchor=(0, 0),
+        )
+        self.heading_text.setPos(-FIELD_W / 2, -FIELD_H / 2 - 25)
+        self.heading_text.setZValue(Z_TEXT)
+        self.heading_text.setFont(QFont("Monospace", 10))
+        self.plot.addItem(self.heading_text)
+
+        self.yaw_filter = YawFilter()
         self._robot_heading_rad = 0.0
         self._last_fields = {}
         self._last_ball_bx = None
@@ -209,17 +220,20 @@ class FieldView(QWidget):
         ball_filtered = snap.get("ball_filtered")
         robot_state = snap.get("robot_state") or "?"
 
-        heading = yaw
-        self._robot_heading_rad = heading
+        heading_deg = self.yaw_filter.update(yaw, robot_state)
+        raw_heading = self.yaw_filter.raw_heading
 
-        self._draw_robot(heading)
+        self._robot_heading_rad = math.radians(heading_deg)
+        self.display_heading = heading_deg
+
+        self._draw_robot(heading_deg)
         self._draw_ball(ball_dist, head_pan, ball_raw, ball_filtered)
-        self._update_info(robot_state, ball_dist, ball_raw, ball_filtered)
+        self._update_info(robot_state, ball_dist, ball_raw, ball_filtered, heading_deg, raw_heading)
 
-    def _draw_robot(self, heading):
+    def _draw_robot(self, heading_deg):
         cx, cy = 0.0, 0.0
-        length = 16
-        angle = heading
+        length = 20
+        angle = math.radians(heading_deg)
         tip_x = cx + length * math.sin(angle)
         tip_y = cy + length * math.cos(angle)
         left_x = cx + length * 0.5 * math.sin(angle + 2.5)
@@ -262,7 +276,7 @@ class FieldView(QWidget):
         self._last_ball_bx = bx
         self._last_ball_by = by
 
-    def _update_info(self, state, distance, ball_raw, ball_filtered):
+    def _update_info(self, state, distance, ball_raw, ball_filtered, heading, raw_heading):
         self.state_text.setText(f"State: {state}")
         state_colors = {
             "WALK": (0, 170, 255),
@@ -271,6 +285,12 @@ class FieldView(QWidget):
             "NORMAL": (0, 180, 100),
         }
         self.state_text.setColor(state_colors.get(state, (150, 150, 150)))
+
+        display_deg = heading % 360
+        if display_deg > 180:
+            display_deg -= 360
+        suffix = " [locked]" if self.yaw_filter.frozen else ""
+        self.heading_text.setText(f"Heading: {display_deg:.1f}°{suffix}")
 
         lines = []
         if distance and self._last_ball_bx is not None:
